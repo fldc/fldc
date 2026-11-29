@@ -101,7 +101,7 @@ def _post_graphql(func_name: str, query: str, variables: Dict[str, Any], timeout
             return request
         if request.status_code == 403:
             raise RateLimitExceededError(f"Rate limit exceeded ({func_name}): {request.text}")
-        if request.status_code in (429, 500, 502, 503) and attempt < retries - 1:
+        if request.status_code in (429, 500, 502, 503, 504) and attempt < retries - 1:
             time.sleep(2 ** attempt * 2)
             continue
         raise QueryFailedError(
